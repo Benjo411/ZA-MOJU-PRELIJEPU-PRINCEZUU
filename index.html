@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Za Moju Ljubav ❤️</title>
+  <!-- Biblioteka za eksploziju srca i konfeta -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758f 0%, #ffb3c1 50%, #fecfef 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 35px 25px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(217, 4, 41, 0.25);
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+      transition: all 0.4s ease;
+      animation: popup 0.5s ease-out;
+    }
+    @keyframes popup {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .emoji-header {
+      font-size: 50px;
+      margin-bottom: 15px;
+      animation: pulse 1.5s infinite alternate;
+    }
+    h2 {
+      color: #ff4d6d;
+      font-size: 22px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    p.subtitle {
+      color: #666;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+    .warning-msg {
+      color: #d90429;
+      font-weight: bold;
+      font-size: 14px;
+      margin-top: 15px;
+      min-height: 20px;
+      animation: shake 0.3s ease-in-out;
+    }
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    button {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
+    }
+    button:hover {
+      background-color: #c9184a;
+      transform: translateY(-2px);
+    }
+    button.btn-no {
+      background-color: #f8f9fa;
+      color: #6c757d;
+      border: 2px solid #e9ecef;
+      box-shadow: none;
+    }
+    button.btn-no:hover {
+      background-color: #e2e6ea;
+      color: #495057;
+    }
+    .progress-bar {
+      width: 100%;
+      background-color: #ffe6e8;
+      height: 8px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: #ff4d6d;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .final-message h1 {
+      color: #ff4d6d;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+    .final-message p {
+      color: #4a4a4a;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="main-card">
+    <!-- UVODNI EKRAN 1 -->
+    <div id="intro-1">
+      <div class="emoji-header">💖</div>
+      <h2>Prije nego što počnemo...</h2>
+      <p class="subtitle">Imam jedno jako važno pitanje za tebe:</p>
+      <h2 style="color: #c9184a; margin-bottom: 25px;">Da li me voliš? 🥺</h2>
+      <div class="btn-container">
+        <button onclick="goToIntro2()">Da, volim te najviše! ❤️</button>
+        <button class="btn-no" onclick="denyLove()">Ne 😜</button>
+      </div>
+      <div class="warning-msg" id="warning-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // Poruke upozorenja za "Ne"
+    function denyLove() {
+      const warn = document.getElementById("warning-1");
+      warn.innerText = "Pogrešan odgovor! Razmisli ponovo... 😉❤️";
+    }
+
+    function denyQuiz() {
+      const warn = document.getElementById("warning-2");
+      warn.innerText = "Nema odustajanja! Moraš odigrati kviz! 😜✨";
+    }
+
+    // Prelazak na drugi uvodni ekran
+    function goToIntro2() {
+      document.getElementById("main-card").innerHTML = `
+        <div id="intro-2">
+          <div class="emoji-header">🎁</div>
+          <h2>Bravo! ❤️</h2>
+          <p class="subtitle">Danas nam je tačno 2 mjeseca veze!</p>
+          <h2 style="color: #c9184a; margin-bottom: 25px;">Da li želiš odigrati jedan mali kviz za nas? 📝✨</h2>
+          <div class="btn-container">
+            <button onclick="startQuiz()">DA, naravno! 🥰</button>
+            <button class="btn-no" onclick="denyQuiz()">Ne želim 🙈</button>
+          </div>
+          <div class="warning-msg" id="warning-2"></div>
+        </div>
+      `;
+    }
+
+    // Baza pitanja za kviz
+    const questions = [
+      { q: "1. Ko je prvi poslao poruku? 📱", a1: "Ti naravno 🙈", a2: "Ja, 100%! 😎" },
+      { q: "2. Gdje nam je bilo najljepše skupa? 🌹", a1: "Na svakom spoju ❤️", a2: "Ima ih previše za izabrati!" },
+      { q: "3. Ko više misli na onog drugog tokom dana? 💭", a1: "Definitivno ti! 🥰", a2: "Ja, bez konkurencije! ❤️" },
+      { q: "4. Spremna za svoju zasluženu nagradu? 🎁", a1: "DAAAA! Jedva čekam! ✨", a2: "Spremna 100%! ❤️" }
+    ];
+
+    let currentQ = 0;
+
+    // Pokretanje kviza
+    function startQuiz() {
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const progressPercent = ((currentQ + 1) / questions.length) * 100;
+      document.getElementById("main-card").innerHTML = `
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: ${progressPercent}%;"></div>
+        </div>
+        <p style="color: #ff758f; font-weight: bold; font-size: 13px; margin-bottom: 10px;">PITANJE ${currentQ + 1} OD ${questions.length}</p>
+        <h2>${questions[currentQ].q}</h2>
+        <div class="btn-container" style="margin-top: 20px;">
+          <button onclick="nextQuestion()">${questions[currentQ].a1}</button>
+          <button onclick="nextQuestion()">${questions[currentQ].a2}</button>
+        </div>
+      `;
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < questions.length) {
+        renderQuestion();
+      } else {
+        showFinalPage();
+      }
+    }
+
+    // Završni ekran sa srcima i cvijećem
+    function showFinalPage() {
+      startHeartsAndFlowers();
+
+      document.getElementById("main-card").innerHTML = `
+        <div class="final-message">
+          <div class="emoji-header">🌸 🌹 🌺</div>
+          <h1>Srećna 2 Mjeseca, Ljubavi! ❤️</h1>
+          <p>
+            Osvojila si <b>100/100 bodova</b> i kompletno moje srce! 🥰<br><br>
+            Hvala ti za ova predivna dva mjeseca smijeha, poljubaca i najljepših trenutaka. 
+            Ovo je samo naš mali početak!<br><br>
+            <b>Tvoja nagrada:</b> Jedan veliiiki zagrljaj, sočan poljubac i spoj iznenađenja večeras! 🎁✨
+          </p>
+        </div>
+      `;
+    }
+
+    // Funkcija koja izbacuje gomilu srca i cvijeća sa svih strana
+    function startHeartsAndFlowers() {
+      var duration = 8 * 1000; // Traje 8 sekundi
+      var animationEnd = Date.now() + duration;
+
+      var interval = setInterval(function() {
+        var timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+          return clearInterval(interval);
+        }
+
+        // Srca i cvijeće pršte sa lijeva, desna i sa vrha ekrana
+        confetti({
+          particleCount: 40,
+          startVelocity: 30,
+          spread: 360,
+          origin: { x: Math.random(), y: Math.random() - 0.2 },
+          colors: ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffffff', '#ff0054']
+        });
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
